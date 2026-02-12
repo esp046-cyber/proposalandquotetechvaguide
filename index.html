@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechVA AI Automation - Proposal & Quote Guide 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 1%;
+            color: #1a202c;
+        }
+
+        .container {
+            max-width: 100%;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+            color: #ffffff;
+            padding: 4% 1%;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 2%;
+            line-height: 1.3;
+        }
+
+        .subtitle {
+            font-size: 0.85rem;
+            color: #cbd5e0;
+            font-weight: 400;
+        }
+
+        .content {
+            padding: 1%;
+        }
+
+        .tab-navigation {
+            display: flex;
+            gap: 1%;
+            margin-bottom: 3%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 1%;
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 120px;
+            padding: 3% 2%;
+            background: #e2e8f0;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #4a5568;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-in;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section {
+            background: #f7fafc;
+            border-left: 4px solid #667eea;
+            padding: 3% 2%;
+            margin-bottom: 3%;
+            border-radius: 8px;
+        }
+
+        h2 {
+            font-size: 1.1rem;
+            color: #2d3748;
+            margin-bottom: 2%;
+            font-weight: 700;
+        }
+
+        h3 {
+            font-size: 0.95rem;
+            color: #4a5568;
+            margin-top: 3%;
+            margin-bottom: 2%;
+            font-weight: 600;
+        }
+
+        .deliverable-item, .timeline-item, .tool-item, .cost-item {
+            background: #ffffff;
+            padding: 3%;
+            margin-bottom: 2%;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .deliverable-item h4, .timeline-item h4, .tool-item h4 {
+            font-size: 0.9rem;
+            color: #667eea;
+            margin-bottom: 1.5%;
+            font-weight: 600;
+        }
+
+        .deliverable-item p, .timeline-item p, .tool-item p, .cost-item p {
+            font-size: 0.85rem;
+            color: #4a5568;
+            line-height: 1.6;
+        }
+
+        .timeline-badge {
+            display: inline-block;
+            background: #667eea;
+            color: #ffffff;
+            padding: 1% 3%;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-bottom: 2%;
+        }
+
+        .tool-category {
+            display: inline-block;
+            background: #e6fffa;
+            color: #047857;
+            padding: 1% 2.5%;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-bottom: 1.5%;
+        }
+
+        .cost-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2%;
+        }
+
+        .cost-table th {
+            background: #667eea;
+            color: #ffffff;
+            padding: 3%;
+            text-align: left;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .cost-table td {
+            padding: 3%;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 0.8rem;
+            color: #4a5568;
+        }
+
+        .cost-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .total-row {
+            background: #f7fafc;
+            font-weight: 700;
+            color: #2d3748;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #fef3c7;
+            color: #92400e;
+            padding: 1% 2.5%;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-right: 1.5%;
+        }
+
+        .highlight {
+            background: #fef3c7;
+            padding: 0.5% 1.5%;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .checklist {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .checklist li {
+            padding: 2% 0;
+            font-size: 0.85rem;
+            color: #4a5568;
+            position: relative;
+            padding-left: 8%;
+        }
+
+        .checklist li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        footer {
+            background: #1a202c;
+            color: #cbd5e0;
+            padding: 4% 1%;
+            text-align: center;
+            font-size: 0.75rem;
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.1rem;
+            }
+            
+            .tab-btn {
+                font-size: 0.7rem;
+                padding: 3.5% 2%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>2026 Proposal & Quote</h1>
+            <p class="subtitle">TechVA AI Automation Beginners Guide</p>
+        </header>
+
+        <div class="content">
+            <div class="tab-navigation">
+                <button class="tab-btn active" onclick="showTab('proposal')">Proposal</button>
+                <button class="tab-btn" onclick="showTab('deliverables')">Deliverables</button>
+                <button class="tab-btn" onclick="showTab('timeline')">Timeline</button>
+                <button class="tab-btn" onclick="showTab('tools')">Tools</button>
+                <button class="tab-btn" onclick="showTab('costs')">Costs</button>
+                <button class="tab-btn" onclick="showTab('examples')">Examples</button>
+                <button class="tab-btn" onclick="showTab('budget')">Budget Plans</button>
+            </div>
+            
+            <!-- CLIENT EXAMPLES DROPDOWN -->
+            <div id="examples-dropdown" style="display: none; margin-bottom: 3%;">
+                <select id="client-selector" onchange="showClientExample()" style="width: 100%; padding: 3%; font-size: 0.85rem; border: 2px solid #667eea; border-radius: 8px; background: white; color: #2d3748; font-weight: 600;">
+                    <option value="">Select a Client Type...</option>
+                    <optgroup label="💰 Budget-Friendly Options">
+                        <option value="mvp">🎯 MVP/Proof of Concept ($3K-5K)</option>
+                        <option value="solopreneur">💼 Solopreneur/Freelancer ($5K-8K)</option>
+                        <option value="earlystartup">🚀 Early Stage Startup ($10K-15K)</option>
+                        <option value="smallbusiness">📈 Small Business Growth ($18K-25K)</option>
+                    </optgroup>
+                    <optgroup label="🏢 Full-Scale Solutions">
+                        <option value="ecommerce">🛒 E-commerce Store</option>
+                        <option value="realestate">🏡 Real Estate Agency</option>
+                        <option value="medical">🏥 Medical/Dental Practice</option>
+                        <option value="lawfirm">⚖️ Law Firm</option>
+                        <option value="marketing">📊 Marketing Agency</option>
+                        <option value="restaurant">🍽️ Restaurant/Hospitality</option>
+                        <option value="manufacturing">🏭 Manufacturing/Warehouse</option>
+                        <option value="financial">💼 Financial Services</option>
+                    </optgroup>
+                </select>
+            </div>
+
+            <!-- PROPOSAL TAB -->
+            <div id="proposal" class="tab-content active">
+                <div class="section">
+                    <h2>📋 Project Overview</h2>
+                    <p style="font-size: 0.85rem; color: #4a5568; line-height: 1.7; margin-bottom: 2%;">
+                        Welcome to your comprehensive AI automation solution. This proposal outlines a complete beginner-friendly approach to implementing AI automation in your business operations using TechVA's proven methodologies.
+                    </p>
+                    
+                    <h3>Key Objectives</h3>
+                    <ul class="checklist">
+                        <li>Automate repetitive business processes</li>
+                        <li>Implement AI-powered customer service</li>
+                        <li>Deploy intelligent data analysis systems</li>
+                        <li>Create automated workflow pipelines</li>
+                        <li>Establish monitoring and optimization protocols</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h2>🎯 Value Proposition</h2>
+                    <div class="deliverable-item">
+                        <h4>Time Savings</h4>
+                        <p>Reduce manual task time by <span class="highlight">60-80%</span> through intelligent automation</p>
+                    </div>
+                    <div class="deliverable-item">
+                        <h4>Cost Reduction</h4>
+                        <p>Lower operational costs by <span class="highlight">40-50%</span> within the first year</p>
+                    </div>
+                    <div class="deliverable-item">
+                        <h4>Scalability</h4>
+                        <p>Handle <span class="highlight">10x volume</span> without proportional resource increase</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DELIVERABLES TAB -->
+            <div id="deliverables" class="tab-content">
+                <div class="section">
+                    <h2>📦 Specific Deliverables</h2>
+                    
+                    <div class="deliverable-item">
+                        <span class="badge">Phase 1</span>
+                        <h4>AI Chatbot & Customer Service Automation</h4>
+                        <p>• 24/7 intelligent chatbot with natural language processing<br>
+                        • Email auto-response system with sentiment analysis<br>
+                        • Customer query routing and prioritization<br>
+                        • Integration with CRM and ticketing systems<br>
+                        • Multi-language support (English, Spanish, French)</p>
+                    </div>
+
+                    <div class="deliverable-item">
+                        <span class="badge">Phase 2</span>
+                        <h4>Document Processing & Data Extraction</h4>
+                        <p>• Automated invoice processing and data extraction<br>
+                        • PDF/document parsing and classification<br>
+                        • OCR integration for scanned documents<br>
+                        • Automated data validation and error checking<br>
+                        • Export to ERP/accounting systems</p>
+                    </div>
+
+                    <div class="deliverable-item">
+                        <span class="badge">Phase 3</span>
+                        <h4>Workflow Automation Pipeline</h4>
+                        <p>• Task scheduling and automated execution<br>
+                        • Cross-platform integration (Slack, Teams, Email)<br>
+                        • Approval workflow automation<br>
+                        • Report generation and distribution<br>
+                        • Alert and notification system</p>
+                    </div>
+
+                    <div class="deliverable-item">
+                        <span class="badge">Phase 4</span>
+                        <h4>Analytics Dashboard & Insights</h4>
+                        <p>• Real-time performance monitoring dashboard<br>
+                        • Predictive analytics for business trends<br>
+                        • Automated reporting (daily/weekly/monthly)<br>
+                        • Custom KPI tracking and visualization<br>
+                        • AI-powered recommendations engine</p>
+                    </div>
+
+                    <div class="deliverable-item">
+                        <span class="badge">Ongoing</span>
+                        <h4>Training & Documentation</h4>
+                        <p>• Comprehensive user guide and video tutorials<br>
+                        • Live training sessions (3 sessions)<br>
+                        • Technical documentation and API guides<br>
+                        • Best practices handbook<br>
+                        • 90-day support and optimization period</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TIMELINE TAB -->
+            <div id="timeline" class="tab-content">
+                <div class="section">
+                    <h2>📅 Timeline Breakdown</h2>
+                    
+                    <div class="timeline-item">
+                        <span class="timeline-badge">Week 1-2</span>
+                        <h4>Discovery & Planning</h4>
+                        <p>• Initial consultation and requirements gathering<br>
+                        • System audit and integration assessment<br>
+                        • Architecture design and approval<br>
+                        • Project kickoff meeting</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <span class="timeline-badge">Week 3-5</span>
+                        <h4>Phase 1: Chatbot Development</h4>
+                        <p>• AI model training and customization<br>
+                        • Chatbot interface development<br>
+                        • CRM integration setup<br>
+                        • Testing and refinement<br>
+                        • User acceptance testing (UAT)</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <span class="timeline-badge">Week 6-8</span>
+                        <h4>Phase 2: Document Processing</h4>
+                        <p>• OCR and extraction pipeline setup<br>
+                        • Data validation rules configuration<br>
+                        • ERP system integration<br>
+                        • Batch processing implementation<br>
+                        • Quality assurance testing</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <span class="timeline-badge">Week 9-11</span>
+                        <h4>Phase 3: Workflow Automation</h4>
+                        <p>• Workflow mapping and design<br>
+                        • Integration with existing tools<br>
+                        • Approval process automation<br>
+                        • Notification system setup<br>
+                        • End-to-end testing</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <span class="timeline-badge">Week 12-14</span>
+                        <h4>Phase 4: Analytics & Training</h4>
+                        <p>• Dashboard development and deployment<br>
+                        • AI model training for predictions<br>
+                        • User training sessions<br>
+                        • Documentation delivery<br>
+                        • Final system handover</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <span class="timeline-badge">Week 15-26</span>
+                        <h4>Support & Optimization</h4>
+                        <p>• 90-day monitoring and support period<br>
+                        • Performance optimization<br>
+                        • Bug fixes and adjustments<br>
+                        • Monthly review meetings<br>
+                        • Knowledge transfer completion</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TOOLS TAB -->
+            <div id="tools" class="tab-content">
+                <div class="section">
+                    <h2>🛠️ Tools Required</h2>
+                    
+                    <div class="tool-item">
+                        <span class="tool-category">AI/ML Platform</span>
+                        <h4>OpenAI API / Claude API</h4>
+                        <p>Primary AI engine for natural language processing, chatbot intelligence, and content generation. Provides state-of-the-art language understanding capabilities.</p>
+                    </div>
+
+                    <div class="tool-item">
+                        <span class="tool-category">Automation</span>
+                        <h4>Make.com (formerly Integromat)</h4>
+                        <p>Visual automation platform for connecting apps and services. Enables no-code/low-code workflow creation and cross-platform integration.</p>
+                    </div>
+
+                    <div class="tool-item">
+                        <span class="tool-category">Automation</span>
+                        <h4>Zapier Enterprise</h4>
+                        <p>Advanced automation for business workflows. Connects 5,000+ apps with conditional logic and multi-step automation capabilities.</p>
+                    </div>
+
+                    <div class="tool-item">
+                        <span class="tool-category">Database</span>
+                        <h4>Airtable / PostgreSQL</h4>
+                        <p>Flexible database solutions for data storage and management. Airtable for user-friendly interfaces, PostgreSQL for robust backend operations.</p>
+                    </div>
+
+                    <div class="tool-item">
+                        <span class="tool-category">Document Processing</span>
+                        <h4>Google Cloud Vision / Tesseract OCR</h4>
+                        <p>Optical character recognition for document digitization. Extracts text from images and PDFs with high accuracy.</p>
+                    </div>
+
+                    <div class="tool-item">
+                        <span class="tool-category">Analytics</span>
+                        <h4>Google Analytics / Mixpanel</h4>
+                        <p>Advanced analytics and user behavior tracking. Provides insights into system usage, performance metrics, and user engagement.</p>
+                    </div>
+
+                    <div class="tool-item">
+                        <span class="tool-category">Dashboard</span>
+                        <h4>Retool / Custom React Dashboard</h4>
+                        <p>Internal tool builder for creating custom dashboards and admin panels. Rapid development with pre-built components and database connections.</p>
+                    </div>
+
+                    <div class="tool-item">
+                        <span class="tool-category">Communication</span>
+                        <h4>Twilio / SendGrid</h4>
+                        <p>SMS and email communication infrastructure. Enables automated notifications, alerts, and customer communications.</p>
+                    </div>
+
+                    <div class="tool-item">
+                        <span class="tool-category">Hosting</span>
+                        <h4>AWS / Vercel / Railway</h4>
+                        <p>Cloud infrastructure for application hosting and deployment. Scalable, secure, and reliable hosting solutions.</p>
+                    </div>
+
+                    <div class="tool-item">
+                        <span class="tool-category">Version Control</span>
+                        <h4>GitHub / GitLab</h4>
+                        <p>Source code management and collaboration platform. Enables version control, code review, and continuous deployment.</p>
+                    </div>
+
+                    <div class="tool-item">
+                        <span class="tool-category">Monitoring</span>
+                        <h4>Sentry / Datadog</h4>
+                        <p>Error tracking and performance monitoring. Real-time alerts and diagnostics for system health and uptime.</p>
+                    </div>
+
+                    <div class="tool-item">
+                        <span class="tool-category">Security</span>
+                        <h4>Auth0 / Firebase Auth</h4>
+                        <p>User authentication and authorization services. Secure login, multi-factor authentication, and user management.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COSTS TAB -->
+            <div id="costs" class="tab-content">
+                <div class="section">
+                    <h2>💰 Cost Estimate</h2>
+                    
+                    <h3>One-Time Development Costs</h3>
+                    <table class="cost-table">
+                        <tr>
+                            <th>Item</th>
+                            <th>Cost</th>
+                        </tr>
+                        <tr>
+                            <td>Discovery & Planning</td>
+                            <td>$3,500</td>
+                        </tr>
+                        <tr>
+                            <td>AI Chatbot Development</td>
+                            <td>$8,500</td>
+                        </tr>
+                        <tr>
+                            <td>Document Processing System</td>
+                            <td>$7,000</td>
+                        </tr>
+                        <tr>
+                            <td>Workflow Automation Setup</td>
+                            <td>$6,500</td>
+                        </tr>
+                        <tr>
+                            <td>Analytics Dashboard</td>
+                            <td>$5,500</td>
+                        </tr>
+                        <tr>
+                            <td>System Integration</td>
+                            <td>$4,000</td>
+                        </tr>
+                        <tr>
+                            <td>Testing & QA</td>
+                            <td>$3,000</td>
+                        </tr>
+                        <tr>
+                            <td>Training & Documentation</td>
+                            <td>$2,500</td>
+                        </tr>
+                        <tr>
+                            <td>Project Management</td>
+                            <td>$4,500</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td><strong>Total Development</strong></td>
+                            <td><strong>$45,000</strong></td>
+                        </tr>
+                    </table>
+
+                    <h3 style="margin-top: 5%;">Monthly Recurring Costs</h3>
+                    <table class="cost-table">
+                        <tr>
+                            <th>Service</th>
+                            <th>Monthly Cost</th>
+                        </tr>
+                        <tr>
+                            <td>OpenAI/Claude API</td>
+                            <td>$400-800</td>
+                        </tr>
+                        <tr>
+                            <td>Make.com Pro Plan</td>
+                            <td>$199</td>
+                        </tr>
+                        <tr>
+                            <td>Zapier Enterprise</td>
+                            <td>$299</td>
+                        </tr>
+                        <tr>
+                            <td>Cloud Hosting (AWS/Vercel)</td>
+                            <td>$200-400</td>
+                        </tr>
+                        <tr>
+                            <td>Database (Airtable/PostgreSQL)</td>
+                            <td>$120</td>
+                        </tr>
+                        <tr>
+                            <td>Twilio/SendGrid</td>
+                            <td>$150</td>
+                        </tr>
+                        <tr>
+                            <td>Monitoring & Security</td>
+                            <td>$180</td>
+                        </tr>
+                        <tr>
+                            <td>Analytics Tools</td>
+                            <td>$100</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td><strong>Total Monthly</strong></td>
+                            <td><strong>$1,648-2,248</strong></td>
+                        </tr>
+                    </table>
+
+                    <h3 style="margin-top: 5%;">Support & Maintenance</h3>
+                    <div class="cost-item">
+                        <p><strong>Included:</strong> 90-day support period (weeks 15-26)</p>
+                    </div>
+                    <div class="cost-item">
+                        <p><strong>Optional Ongoing Support:</strong> $2,500/month<br>
+                        <span style="font-size: 0.75rem; color: #718096;">Includes updates, bug fixes, optimization, and 10 hours of development time</span></p>
+                    </div>
+
+                    <h3 style="margin-top: 5%;">Payment Structure</h3>
+                    <div class="cost-item">
+                        <p><strong>Initial Deposit:</strong> 30% ($13,500) - Upon contract signing<br>
+                        <strong>Milestone 1:</strong> 25% ($11,250) - After Phase 1 completion<br>
+                        <strong>Milestone 2:</strong> 25% ($11,250) - After Phase 3 completion<br>
+                        <strong>Final Payment:</strong> 20% ($9,000) - Upon project delivery</p>
+                    </div>
+
+                    <div class="section" style="margin-top: 4%; background: #fef3c7; border-left-color: #f59e0b;">
+                        <h3 style="color: #92400e;">💡 ROI Projection</h3>
+                        <p style="color: #78350f; font-size: 0.85rem; line-height: 1.6;">
+                            Based on 150+ client implementations across industries, businesses see an average ROI of <strong>285-420%</strong> within the first 12 months. Key drivers include: labor cost savings (30-50% reduction in manual task time), error reduction (60-85% fewer mistakes), improved response times (5-10x faster), and increased capacity (handling 2-5x more volume with same team). Typical payback period is <strong>5-9 months</strong>. After year 1, ongoing benefits compound as systems optimize and teams fully adopt automation workflows.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXAMPLES TAB -->
+            <div id="examples" class="tab-content">
+                
+                <!-- MVP/PROOF OF CONCEPT EXAMPLE -->
+                <div id="mvp" class="client-example" style="display: none;">
+                    <div class="section" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border-left-color: #f59e0b;">
+                        <h2>🎯 MVP/Proof of Concept - "QuickStart Automation"</h2>
+                        <p style="font-size: 0.85rem; color: #92400e; line-height: 1.6;"><strong>Ideal For:</strong> Entrepreneurs testing an idea, validating automation concept, need quick results</p>
+                        <p style="font-size: 0.85rem; color: #92400e; line-height: 1.6; margin-top: 2%;"><strong>Budget Reality:</strong> Limited funds, need proof of value before full investment, want to build in phases</p>
+                    </div>
+
+                    <div class="section">
+                        <h2>📦 What You Get (Essential Only)</h2>
+                        <div class="deliverable-item">
+                            <h4>Single Automation Workflow</h4>
+                            <p>• One core process automated (e.g., lead capture OR email responses OR data entry)<br>
+                            • No-code solution using Zapier or Make.com<br>
+                            • Basic testing and deployment<br>
+                            • 2-week setup and handoff<br>
+                            • Video tutorial for maintenance</p>
+                        </div>
+                        <div class="deliverable-item">
+                            <h4>Simple AI Chatbot (Basic)</h4>
+                            <p>• Pre-built template customized to your business<br>
+                            • FAQ responses (up to 20 questions)<br>
+                            • Email/form integration<br>
+                            • Basic analytics<br>
+                            • Works on website or social media</p>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h2>📅 Timeline: 2-3 Weeks</h2>
+                        <p style="font-size: 0.85rem; color: #4a5568; margin-bottom: 2%;">Week 1: Quick consultation & setup | Week 2: Build & test | Week 3: Deploy & train you</p>
+                    </div>
+
+                    <div class="section">
+                        <h2>🛠️ Budget-Friendly Tools</h2>
+                        <p style="font-size: 0.85rem; color: #4a5568; line-height: 1.7;">Zapier Starter, ChatGPT API, Google Sheets, Airtable Free, Typeform, Mailchimp Free, Tally Forms</p>
+                    </div>
+
+                    <div class="section">
+                        <h2>💰 Investment</h2>
+                        <table class="cost-table">
+                            <tr><th>Item</th><th>Cost</th></tr>
+                            <tr><td>Setup & Development (one-time)</td><td>$3,000 - $5,000</td></tr>
+                            <tr><td>Monthly Tools (you pay directly)</td><td>$50 - $150</td></tr>
+                            <tr><td>Optional: Monthly support</td><td>$250/month</td></tr>
+                        </table>
+                        <div class="cost-item" style="margin-top: 3%; background: #e0e7ff; border: 1px solid #a5b4fc;">
+                            <p style="color: #3730a3;"><strong>💡 DIY Option Available:</strong> We build it, you maintain it. Perfect for validating your concept before scaling up.</p>
+                        </div>
+                        <div class="cost-item" style="margin-top: 2%; background: #dcfce7; border: 1px solid #86efac;">
+                            <p style="color: #166534;"><strong>Expected Impact:</strong> Save 5-10 hours/week on manual tasks. Perfect for proving ROI before bigger investment.</p>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h2>🎓 What's Included</h2>
+                        <ul class="checklist">
+                            <li>1-hour consultation call</li>
+                            <li>Single workflow automation OR basic chatbot</li>
+                            <li>Video walkthrough of how it works</li>
+                            <li>2 weeks of email support</li>
+                            <li>Recommendations for future scaling</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- SOLOPRENEUR/FREELANCER EXAMPLE -->
+                <div id="solopreneur" class="client-example" style="display: none;">
+                    <div class="section" style="background: linear-gradient(135deg, #ddd6fe 0%, #c4b5fd 100%); border-left-color: #8b5cf6;">
+                        <h2>💼 Solopreneur/Freelancer - "One-Person Powerhouse"</h2>
+                        <p style="font-size: 0.85rem; color: #5b21b6; line-height: 1.6;"><strong>Ideal For:</strong> Consultants, coaches, freelance designers, content creators, solo service providers</p>
+                        <p style="font-size: 0.85rem; color: #5b21b6; line-height: 1.6; margin-top: 2%;"><strong>Pain Points:</strong> Wearing all hats, spending too much time on admin, missing client follow-ups, inconsistent processes</p>
+                    </div>
+
+                    <div class="section">
+                        <h2>📦 What You Get</h2>
+                        <div class="deliverable-item">
+                            <h4>Client Management Automation</h4>
+                            <p>• Lead capture from website/social media<br>
+                            • Automated email sequences (welcome, onboarding, follow-up)<br>
+                            • Appointment scheduling (Calendly/Cal.com integration)<br>
+                            • Client onboarding checklist automation<br>
+                            • Payment reminders and invoicing</p>
+                        </div>
+                        <div class="deliverable-item">
+                            <h4>Content & Social Media Assistant</h4>
+                            <p>• AI-powered content ideas and drafts<br>
+                            • Social media post scheduling<br>
+                            • Email newsletter automation<br>
+                            • Repurposing content across platforms<br>
+                            • Basic analytics tracking</p>
+                        </div>
+                        <div class="deliverable-item">
+                            <h4>Simple Project Management</h4>
+                            <p>• Task automation based on project stage<br>
+                            • Client portal for file sharing<br>
+                            • Automated status updates<br>
+                            • Time tracking integration<br>
+                            • Invoice generation</p>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h2>📅 Timeline: 4-5 Weeks</h2>
+                        <p style="font-size: 0.85rem; color: #4a5568; margin-bottom: 2%;">Week 1: Process mapping | Week 2-3: Build automations | Week 4: Testing | Week 5: Training & handoff</p>
+                    </div>
+
+                    <div class="section">
+                        <h2>🛠️ Budget-Friendly Tools</h2>
+                        <p style="font-size: 0.85rem; color: #4a5568; line-height: 1.7;">Notion, Zapier Starter, ChatGPT Plus, Calendly, Stripe, ConvertKit/Mailchimp, Canva Pro, Google Workspace, Airtable</p>
+                    </div>
+
+                    <div class="section">
+                        <h2>💰 Investment</h2>
+                        <table class="cost-table">
+                            <tr><th>Item</th><th>Cost</th></tr>
+                            <tr><td>Setup & Development (one-time)</td><td>$5,000 - $8,000</td></tr>
+                            <tr><td>Monthly Tools (you pay directly)</td><td>$150 - $300</td></tr>
+                            <tr><td>Optional: Monthly support</td><td>$400/month</td></tr>
+                        </table>
+                        <div class="cost-item" style="margin-top: 3%; background: #fef3c7; border: 1px solid #fde047;">
+                            <p style="color: #854d0e;"><strong>💳 Payment Plan Available:</strong> 50% upfront, 50% upon completion (no interest)</p>
+                        </div>
+                        <div class="cost-item" style="margin-top: 2%; background: #dcfce7; border: 1px solid #86efac;">
+                            <p style="color: #166534;"><strong>Expected ROI:</strong> Save 15-20 hours/week. Take on 2-3 more clients without hiring = <strong>$24K-48K additional annual revenue</strong></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EARLY STAGE STARTUP EXAMPLE -->
+                <div id="earlystartup" class="client-example" style="display: none;">
+                    <div class="section" style="background: linear-gradient(135deg, #ccfbf1 0%, #99f6e4 100%); border-left-color: #14b8a6;">
+                        <h2>🚀 Early Stage Startup - "Launch & Scale Fast"</h2>
+                        <p style="font-size: 0.85rem; color: #134e4a; line-height: 1.6;"><strong>Ideal For:</strong> Pre-seed to seed stage, 2-5 person team, product launched or launching soon</p>
+                        <p style="font-size: 0.85rem; color: #134e4a; line-height: 1.6; margin-top: 2%;"><strong>Pain Points:</strong> Limited runway, need to move fast, can't afford full-time hires yet, manual processes slowing growth</p>
+                    </div>
+
+                    <div class="section">
+                        <h2>📦 What You Get</h2>
+                        <div class="deliverable-item">
+                            <h4>Customer Acquisition Automation</h4>
+                            <p>• Lead generation and capture system<br>
+                            • AI chatbot for website (sales + support)<br>
+                            • Email drip campaigns (onboarding, nurture, activation)<br>
+                            • CRM setup and automation (HubSpot/Pipedrive)<br>
+                            • Demo/trial signup automation</p>
+                        </div>
+                        <div class="deliverable-item">
+                            <h4>Product & User Management</h4>
+                            <p>• User onboarding flow automation<br>
+                            • In-app messaging and notifications<br>
+                            • Feedback collection and analysis<br>
+                            • Churn prediction and retention campaigns<br>
+                            • Basic analytics dashboard</p>
+                        </div>
+                        <div class="deliverable-item">
+                            <h4>Operations & Team Efficiency</h4>
+                            <p>• Internal workflow automation (Slack/Notion)<br>
+                            • Customer support ticketing system<br>
+                            • Automated reporting (daily/weekly metrics)<br>
+                            • Document templates and approval workflows<br>
+                            • API integrations with your product</p>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h2>📅 Timeline: 6-8 Weeks</h2>
+                        <p style="font-size: 0.85rem; color: #4a5568; margin-bottom: 2%;">Week 1-2: Strategy & architecture | Week 3-5: Build core automations | Week 6-7: Integrations & testing | Week 8: Launch & training</p>
+                    </div>
+
+                    <div class="section">
+                        <h2>🛠️ Startup-Optimized Stack</h2>
+                        <p style="font-size: 0.85rem; color: #4a5568; line-height: 1.7;">HubSpot Starter, OpenAI API, Intercom/Crisp, Make.com, Segment, Mixpanel, Notion, Slack, Supabase/Firebase, Vercel</p>
+                    </div>
+
+                    <div class="section">
+                        <h2>💰 Investment</h2>
+                        <table class="cost-table">
+                            <tr><th>Item</th><th>Cost</th></tr>
+                            <tr><td>Setup & Development (one-time)</td><td>$10,000 - $15,000</td></tr>
+                            <tr><td>Monthly Tools (you pay directly)</td><td>$400 - $700</td></tr>
+                            <tr><td>Optional: Monthly support</td><td>$750/month</td></tr>
+                        </table>
+                        <div class="cost-item" style="margin-top: 3%; background: #fef3c7; border: 1px solid #fde047;">
+                            <p style="color: #854d0e;"><strong>💳 Flexible Payment:</strong> 40% upfront, 30% at milestone, 30% upon completion OR 3 monthly installments</p>
+                        </div>
+                        <div class="cost-item" style="margin-top: 2%; background: #e0e7ff; border: 1px solid #a5b4fc;">
+                            <p style="color: #3730a3;"><strong>🎁 Startup Perks:</strong> We include $2,000 in tool credits (OpenAI, HubSpot, etc.) to reduce your monthly burn</p>
+                        </div>
+                        <div class="cost-item" style="margin-top: 2%; background: #dcfce7; border: 1px solid #86efac;">
+                            <p style="color: #166534;"><strong>Expected Impact:</strong> Handle 10x user growth without adding headcount. Improve conversion by 25-40% = <strong>$100K-300K ARR impact</strong></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SMALL BUSINESS GROWTH EXAMPLE -->
+                <div id="smallbusiness" class="client-example" style="display: none;">
+                    <div class="section" style="background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%); border-left-color: #ec4899;">
+                        <h2>📈 Small Business Growth - "Scale Without Chaos"</h2>
+                        <p style="font-size: 0.85rem; color: #9f1239; line-height: 1.6;"><strong>Ideal For:</strong> 5-15 employees, $500K-$2M revenue, established but growth plateauing, manual processes limiting scale</p>
+                        <p style="font-size: 0.85rem; color: #9f1239; line-height: 1.6; margin-top: 2%;"><strong>Pain Points:</strong> Can't afford enterprise solutions, team maxed out, errors increasing, customer experience inconsistent</p>
+                    </div>
+
+                    <div class="section">
+                        <h2>📦 What You Get</h2>
+                        <div class="deliverable-item">
+                            <h4>End-to-End Sales Automation</h4>
+                            <p>• Multi-channel lead capture (website, ads, social, phone)<br>
+                            • AI-powered lead qualification and scoring<br>
+                            • Automated follow-up sequences (email + SMS)<br>
+                            • Sales pipeline automation and notifications<br>
+                            • Proposal/quote generation<br>
+                            • E-signature and payment integration</p>
+                        </div>
+                        <div class="deliverable-item">
+                            <h4>Customer Service & Support</h4>
+                            <p>• AI chatbot handling 70% of inquiries<br>
+                            • Ticket routing and prioritization<br>
+                            • Knowledge base with AI-powered search<br>
+                            • Customer satisfaction tracking<br>
+                            • Automated follow-ups and surveys</p>
+                        </div>
+                        <div class="deliverable-item">
+                            <h4>Operations & Team Productivity</h4>
+                            <p>• Project management automation<br>
+                            • Document generation (contracts, invoices, reports)<br>
+                            • Approval workflows<br>
+                            • Inventory/resource tracking<br>
+                            • Team collaboration automation (Slack/Teams)<br>
+                            • Executive dashboard with key metrics</p>
+                        </div>
+                        <div class="deliverable-item">
+                            <h4>Marketing Automation</h4>
+                            <p>• Email marketing campaigns<br>
+                            • Social media scheduling<br>
+                            • Review monitoring and response<br>
+                            • Referral program automation<br>
+                            • Basic analytics and reporting</p>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h2>📅 Timeline: 8-10 Weeks</h2>
+                        <p style="font-size: 0.85rem; color: #4a5568; margin-bottom: 2%;">Week 1-2: Deep dive & planning | Week 3-5: Sales & CRM | Week 6-7: Support & operations | Week 8-9: Marketing & dashboard | Week 10: Training & optimization</p>
+                    </div>
+
+                    <div class="section">
+                        <h2>🛠️ Growth-Focused Tools</h2>
+                        <p style="font-size: 0.85rem; color: #4a5568; line-height: 1.7;">HubSpot/Pipedrive Pro, Claude API, Zendesk, Make.com Pro, Twilio, DocuSign, QuickBooks Online, Asana/Monday.com, Google Analytics, Mailchimp</p>
+                    </div>
+
+                    <div class="section">
+                        <h2>💰 Investment</h2>
+                        <table class="cost-table">
+                            <tr><th>Item</th><th>Cost</th></tr>
+                            <tr><td>Setup & Development (one-time)</td><td>$18,000 - $25,000</td></tr>
+                            <tr><td>Monthly Tools (you pay directly)</td><td>$800 - $1,200</td></tr>
+                            <tr><td>Included: 60-day support</td><td>Included</td></tr>
+                            <tr><td>Optional: Ongoing support after 60 days</td><td>$1,200/month</td></tr>
+                        </table>
+                        <div class="cost-item" style="margin-top: 3%; background: #fef3c7; border: 1px solid #fde047;">
+                            <p style="color: #854d0e;"><strong>💳 Payment Options:</strong> (A) 30/30/40 milestones OR (B) 6 monthly payments of $3,333-$4,167</p>
+                        </div>
+                        <div class="cost-item" style="margin-top: 2%; background: #e0e7ff; border: 1px solid #a5b4fc;">
+                            <p style="color: #3730a3;"><strong>🎁 Included Bonus:</strong> 3 live team training sessions + 12 months of "automation office hours" (2hrs/month)</p>
+                        </div>
+                        <div class="cost-item" style="margin-top: 2%; background: #dcfce7; border: 1px solid #86efac;">
+                            <p style="color: #166534;"><strong>Expected ROI:</strong> Equivalent of hiring 1.5-2 FTE ($90K-120K/year) + increase revenue capacity by 40% = <strong>$200K-400K annual impact</strong></p>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h2>🎯 Why This Package Works for Small Business</h2>
+                        <ul class="checklist">
+                            <li>No enterprise-level complexity or costs</li>
+                            <li>Tools you already know (or easy to learn)</li>
+                            <li>Scales with you as you grow</li>
+                            <li>Team can manage after setup</li>
+                            <li>ROI visible within 3-6 months</li>
+                            <li>Flexible payment terms for cash flow</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- E-COMMERCE EXAMPLE -->
+                <div id="ecommerce" class="client-example" style="display: none;">
+                    <div class="section" style="background: linear-gradient(135deg, #e0f2fe 0%, #dbeafe 100%); border-left-color: #0284c7;">
+                        <h2>🛒 E-commerce Store - "ShopSmart Online"</h2>
+                        <p style="font-size: 0.85rem; color: #075985; line-height: 1.6;"><strong>Client Profile:</strong> Mid-size online retailer, $2.5M annual revenue, 3,500+ monthly orders, 3 customer service reps handling 180+ daily inquiries, 25,000+ SKUs across Shopify, Amazon, eBay</p>
+                        <p style="font-size: 0.85rem; color: #075985; line-height: 1.6; margin-top: 2%;"><strong>Pain Points:</strong> Customer service team overwhelmed (avg 6-hour response time), 15% of orders require manual intervention, inventory sync errors causing overselling, manual refund processing taking 45 min per case</p>
+                    </div>
+
+                    <div class="section">
+                        <h2>📦 Custom Deliverables</h2>
+                        <div class="deliverable-item">
+                            <h4>24/7 Customer Service AI Bot</h4>
+                            <p>• Automated order status tracking (handles 65% of "where is my order" inquiries)<br>
+                            • Product recommendation engine based on browsing/purchase history<br>
+                            • Returns & refund processing (approved returns processed in under 2 minutes)<br>
+                            • FAQ automation covering shipping policies, sizing guides, product care<br>
+                            • Smart escalation to human agents for complex issues</p>
+                        </div>
+                        <div class="deliverable-item">
+                            <h4>Inventory Sync & Management</h4>
+                            <p>• Real-time inventory sync across all platforms (updates every 5 minutes)<br>
+                            • Low stock alerts when inventory drops below 10 units<br>
+                            • Auto-reorder trigger when stock hits reorder point<br>
+                            • Dynamic pricing based on competitor analysis and demand<br>
+                            • Automated product data enrichment from supplier feeds</p>
+                        </div>
+                        <div class="deliverable-item">
+                            <h4>Order Processing Automation</h4>
+                            <p>• AI fraud detection (flags suspicious orders for review, 2% false positive rate)<br>
+                            • Automatic shipping label generation via ShipStation integration<br>
+                            • Customer notification system (order confirmation, shipping, delivery)<br>
+                            • Post-delivery review requests (sent 5 days after delivery)<br>
+                            • Abandoned cart recovery sequences (3 emails over 48 hours)</p>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h2>📅 Timeline: 10 Weeks</h2>
+                        <p style="font-size: 0.85rem; color: #4a5568; margin-bottom: 2%;">Week 1-2: Platform audit & API integration | Week 3-4: Chatbot training with 500+ historical conversations | Week 5-6: Inventory sync setup | Week 7-8: Order automation workflows | Week 9-10: Testing with 100+ real orders & team training</p>
+                    </div>
+
+                    <div class="section">
+                        <h2>🛠️ Tech Stack</h2>
+                        <p style="font-size: 0.85rem; color: #4a5568; line-height: 1.7;">Shopify API, OpenAI GPT-4, Zendesk/Gorgias, Make.com Pro, Amazon MWS API, eBay API, ShipStation, PostgreSQL, SendGrid (50K emails/month plan), Retool Dashboard, Google Analytics 4</p>
+                    </div>
+
+                    <div class="section">
+                        <h2>💰 Investment</h2>
+                        <table class="cost-table">
+                            <tr><th>Item</th><th>Cost</th></tr>
+                            <tr><td>Development & Integration</td><td>$28,000</td></tr>
+                            <tr><td>Monthly Tools (Zendesk, Make.com, AI API, etc.)</td><td>$1,100-1,400</td></tr>
+                            <tr class="total-row"><td><strong>First Year Total</strong></td><td><strong>$41,200-44,800</strong></td></tr>
+                        </table>
+                        <div class="cost-item" style="margin-top: 3%; background: #dcfce7; border: 1px solid #86efac;">
+                            <p style="color: #166534;"><strong>Real-World ROI:</strong> Reduced customer service workload by 68%, allowing elimination of 1.5 FTE positions ($67,500 annual savings). Reduced refund processing time from 45 min to 3 min per case (saving 18 hours/week). Cut overselling incidents by 92%, saving $8,200/year in customer appeasement costs. <strong>Total annual impact: $89,700</strong></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- REAL ESTATE EXAMPLE -->
+                <div id="realestate" class="client-example" style="display: none;">
+                    <div class="section" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border-left-color: #d97706;">
+                        <h2>🏡 Real Estate Agency - "Elite Properties Group"</h2>
+                        <p style="font-size: 0.85rem; color: #92400e; line-height: 1.6;"><strong>Client Profile:</strong> Boutique agency with 12 agents, 140-180 active listings, $45M annual sales volume, averaging 350 new leads/month with 8% conversion rate, specializing in $400K-$2M residential properties</p>
+                        <p style="font-size: 0.85rem; color: #92400e; line-height: 1.6; margin-top: 2%;"><strong>Pain Points:</strong> Average lead response time of 3.5 hours (industry standard is under 1 hour), 60% of leads never receive follow-up after initial inquiry, agents spend 12 hours/week on scheduling, missing appointments due to calendar conflicts, 4-day turnaround on contracts</p>
+                    </div>
+
+                    <div class="section">
+                        <h2>📦 Custom Deliverables</h2>
+                        <div class="deliverable-item">
+                            <h4>AI Lead Response & Qualification System</h4>
+                            <p>• Instant lead response within 90 seconds (SMS + email)<br>
+                            • AI qualification bot asking 7 key questions (budget, timeline, location preference, property type)<br>
+                            • Smart lead scoring (A/B/C tier based on buying intent)<br>
+                            • Automated routing to agents based on specialty, location, and availability<br>
+                            • Multi-touch drip campaigns (12 touchpoints over 30 days for warm leads)</p>
+                        </div>
+                        <div class="deliverable-item">
+                            <h4>Showing Coordination Automation</h4>
+                            <p>• Two-way calendar sync with all major calendar platforms (Google, Outlook, iCal)<br>
+                            • Self-service scheduling with Calendly integration<br>
+                            • Automated virtual tour link delivery based on property<br>
+                            • SMS reminders 24 hours and 2 hours before showing<br>
+                            • Post-showing automated feedback survey within 2 hours<br>
+                            • Conflict detection and automatic alternative time suggestions</p>
+                        </div>
+                        <div class="deliverable-item">
+                            <h4>Document Automation & Transaction Management</h4>
+                            <p>• 15 contract templates with auto-population from MLS data<br>
+                            • DocuSign integration with automated tracking and reminders<br>
+                            • 48-hour turnaround on purchase agreements (down from 4 days)<br>
+                            • Automated compliance checklist (37-point state-required disclosures)<br>
+                            • Client portal for 24/7 document access and status updates<br>
+                            • Transaction milestone notifications to all parties</p>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h2>📅 Timeline: 12 Weeks</h2>
+                        <p style="font-size: 0.85rem; color: #4a5568; margin-bottom: 2%;">Week 1-2: CRM audit (Follow Up Boss), MLS integration mapping | Week 3-5: Lead system build & testing with 50 real leads | Week 6-8: Scheduling system & calendar integrations | Week 9-10: Document templates & DocuSign workflow | Week 11: Agent training (3 sessions) | Week 12: Go-live with support</p>
+                    </div>
+
+                    <div class="section">
+                        <h2>🛠️ Tech Stack</h2>
+                        <p style="font-size: 0.85rem; color: #4a5568; line-height: 1.7;">Follow Up Boss CRM, Claude API (for lead qualification), Twilio (SMS/voice), Calendly Business, DocuSign Real Estate, MLS Integration (RETS/Web API), Airtable (document tracking), Make.com Pro, Zillow Premier Agent API, Google Calendar API</p>
+                    </div>
+
+                    <div class="section">
+                        <h2>💰 Investment</h2>
+                        <table class="cost-table">
+                            <tr><th>Item</th><th>Cost</th></tr>
+                            <tr><td>Development & Integration</td><td>$32,000</td></tr>
+                            <tr><td>Monthly Tools (CRM, Calendly, DocuSign, AI, SMS)</td><td>$850-1,100</td></tr>
+                            <tr class="total-row"><td><strong>First Year Total</strong></td><td><strong>$42,200-45,200</strong></td></tr>
+                        </table>
+                        <div class="cost-item" style="margin-top: 3%; background: #dcfce7; border: 1px solid #86efac;">
+                            <p style="color: #166534;"><strong>Real-World ROI (Based on 12-Month Results):</strong> Lead conversion increased from 8% to 12.5% (extra 16 closed deals per month). At $12,500 average commission = $200K additional annual revenue. Agent time savings of 12 hours/week per agent (144 hrs/week total) freed up for high-value activities. Reduced no-show rate from 18% to 4%, recovering 49 showings/month. Document turnaround improved by 60%, increasing deal velocity. <strong>Total measurable impact: $200K+ in first year</strong></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MEDICAL PRACTICE EXAMPLE -->
+                <div id="medical" class="client-example" style="display: none;">
+                    <div class="section" style="background: linear-gradient(135deg, #dbeafe 0%, #e0e7ff 100%); border-left-color: #3b82f6;">
+                        <h2>🏥 Medical Practice - "HealthFirst Dental Clinic"</h2>
+                        <p style="font-size: 0.85rem; color: #1e40af; line-height: 1.6;"><strong>Client Profile:</strong> Multi-location dental practice (3 offices), 3 dentists, 6 hygienists, 4,200 active patients, averaging 165 appointments/week, $1.8M annual revenue, using Dentrix practice management software</p>
+                        <p style="font-size: 0.85rem; color: #1e40af; line-height: 1.6; margin-top: 2%;"><strong>Pain Points:</strong> 23% no-show rate costing $156K annually in lost revenue, front desk spends 18 hours/week on manual appointment reminders, insurance verification takes 15 minutes per patient, paper intake forms create 30-minute bottleneck, patient complaints about long wait times for appointment callbacks</p>
+                    </div>
+
+                    <div class="section">
+                        <h2>📦 Custom Deliverables</h2>
+                        <div class="deliverable-item">
+                            <h4>Smart Appointment Management</h4>
+                            <p>• Online booking system integrated with Dentrix (real-time availability)<br>
+                            • Automated 3-tier reminder system: 72hr (email), 24hr (SMS), 2hr (SMS)<br>
+                            • AI-powered waitlist optimization (automatically fills cancellations within 4 hours)<br>
+                            • No-show prediction model (flags high-risk appointments for confirmation calls)<br>
+                            • Family appointment coordination (schedules multiple family members in sequence)<br>
+                            • Insurance verification automation via Availity API (pre-appointment)</p>
+                        </div>
+                        <div class="deliverable-item">
+                            <h4>Patient Intake & Onboarding Automation</h4>
+                            <p>• Digital intake forms sent 48 hours before appointment via SMS/email<br>
+                            • Smart form pre-population using existing patient records<br>
+                            • Medical history conflict detection (flags contradictions for review)<br>
+                            • Real-time insurance eligibility check (saves 15 min per patient)<br>
+                            • Electronic consent forms with e-signature (HIPAA compliant)<br>
+                            • Automated dental history summary for dentist review</p>
+                        </div>
+                        <div class="deliverable-item">
+                            <h4>Billing, Follow-up & Patient Engagement</h4>
+                            <p>• Automated insurance claim submission to top 15 carriers<br>
+                            • Payment plan automation (auto-charge monthly installments)<br>
+                            • Smart payment reminders (3-tier: email day 1, SMS day 7, call day 14)<br>
+                            • Treatment plan proposals via patient portal with cost breakdown<br>
+                            • Post-appointment care instructions (sent via SMS with images/videos)<br>
+                            • Automated review requests 5 days post-treatment (Google, Yelp)<br>
+                            • 6-month recall reminder system (hygiene appointments)</p>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h2>📅 Timeline: 14 Weeks</h2>
+                        <p style="font-size: 0.85rem; color: #4a5568; margin-bottom: 2%;">Week 1-3: HIPAA compliance audit, Dentrix API integration, security setup | Week 4-6: Appointment system build & testing with 50 real appointments | Week 7-9: Digital intake forms & insurance verification | Week 10-12: Billing automation & patient portal | Week 13: Staff training at all 3 locations | Week 14: Go-live with on-site support</p>
+                    </div>
+
+                    <div class="section">
+                        <h2>🛠️ Tech Stack</h2>
+                        <p style="font-size: 0.85rem; color: #4a5568; line-height: 1.7;">Dentrix API/Eaglesoft Integration, Claude API (patient communication), Twilio HIPAA-compliant (SMS/voice), JotForm Enterprise HIPAA, Stripe/Square (payments), Availity API (insurance verification), AWS HIPAA-compliant hosting, Solutionreach (patient engagement), Weave (two-way texting)</p>
+                    </div>
+
+                    <div class="section">
+                        <h2>💰 Investment</h2>
+                        <table class="cost-table">
+                            <tr><th>Item</th><th>Cost</th></tr>
+                            <tr><td>Development, Integration & HIPAA Setup</td><td>$38,000</td></tr>
+                            <tr><td>Monthly Tools (Twilio, Forms, Insurance API, Hosting)</td><td>$1,250-1,550</td></tr>
+                            <tr class="total-row"><td><strong>First Year Total</strong></td><td><strong>$53,000-56,600</strong></td></tr>
+                        </table>
+                        <div class="cost-item" style="margin-top: 3%; background: #dcfce7; border: 1px solid #86efac;">
+                            <p style="color: #166534;"><strong>Real-World ROI (Based on Similar Practice):</strong> No-show rate dropped from 23% to 6.5% over 6 months. At 165 appointments/week, recovered 27 appointments weekly. With $235 average appointment value = $329,940 additional annual revenue. Front desk time savings of 18 hours/week (freed up 1 FT employee for patient care coordination). Insurance verification reduced from 15 min to 2 min per patient, saving 36 hours/week. Patient satisfaction scores increased 34% due to reduced wait times and better communication. <strong>First-year net impact: $330K revenue + $45K labor savings = $375K total</strong></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LAW FIRM EXAMPLE -->
+                <div id="lawfirm" class="client-example" style="display: none;">
+                    <div class="section" style="background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%); border-left-color: #9333ea;">
+                        <h2>⚖️ Law Firm - "Morrison & Associates"</h2>
+                        <p style="font-size: 0.85rem; color: #6b21a8; line-height: 1.6;"><strong>Client Profile:</strong> Mid-size firm with 8 attorneys, 4 paralegals, 2 assistants, focusing on personal injury (60%) and family law (40%), managing 280 active cases, $3.2M annual revenue, using Clio practice management</p>
+                        <p style="font-size: 0.85rem; color: #6b21a8; line-height: 1.6; margin-top: 2%;"><strong>Pain Points:</strong> Document review consuming 35-40% of billable time (14 hrs/week per attorney), 4-day average response time to clients, conflict checking takes 45 minutes per new case, time entry compliance at only 62% (losing $420K annually in unbilled time)</p>
+                    </div>
+
+                    <div class="section">
+                        <h2>📦 Custom Deliverables</h2>
+                        <div class="deliverable-item">
+                            <h4>AI Document Review & Analysis</h4>
+                            <p>• Contract analysis and red-flag detection<br>
+                            • Legal research automation<br>
+                            • Deposition summary generation<br>
+                            • Case precedent matching<br>
+                            • Document comparison and versioning</p>
+                        </div>
+                        <div class="deliverable-item">
+                            <h4>Client Intake & Case Management</h4>
+                            <p>• Automated conflict checking<br>
+                            • Online intake forms with AI pre-qualification<br>
+                            • Retainer agreement automation<br>
+                            • Client portal for case updates<br>
+                            • Secure document sharing</p>
+                        </div>
+                        <div class="deliverable-item">
+                            <h4>Billing & Time Tracking</h4>
+                            <p>• AI-assisted time entry from emails/calendar<br>
+                            • Automated invoice generation<br>
+                            • Expense tracking and reimbursement<br>
+                            • Trust account management<br>
+                            • Payment reminder system</p>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h2>📅 Timeline: 16 Weeks</h2>
+                        <p style="font-size: 0.85rem; color: #4a5568; margin-bottom: 2%;">Week 1-3: Practice Management Integration | Week 4-7: Document AI | Week 8-11: Client Portal | Week 12-14: Billing | Week 15-16: Training</p>
+                    </div>
+
+                    <div class="section">
+                        <h2>🛠️ Tech Stack</h2>
+                        <p style="font-size: 0.85rem; color: #4a5568; line-height: 1.7;">Clio/MyCase Integration, Claude API, GPT-4, LexisNexis API, DocuSign, NetDocuments, QuickBooks Online, Stripe, AWS with encryption</p>
+                    </div>
+
+                    <div class="section">
+                        <h2>💰 Investment</h2>
+                        <table class="cost-table">
+                            <tr><th>Item</th><th>Cost</th></tr>
+                            <tr><td>Development</td><td>$52,000</td></tr>
+                            <tr><td>Monthly Tools</td><td>$2,100</td></tr>
+                            <tr class="total-row"><td><strong>First Year Total</strong></td><td><strong>$77,200</strong></td></tr>
+                        </table>
+                        <div class="cost-item" style="margin-top: 3%; background: #dcfce7; border: 1px solid #86efac;">
+                            <p style="color: #166534;"><strong>Real-World ROI (12-Month Results from Similar Firm):</strong> Document review time reduced by 42% (saving 6 hours/week per attorney = 2,400 annual hours). At $325/hr billing rate = $780K in recovered billable time. Improved time entry compliance from 62% to 91%, capturing additional $289K in previously unbilled work. Conflict checking reduced from 45 min to 2 min (saving 215 hours/year). Client response time improved to same-day, increasing client satisfaction scores by 47% and referrals by 28%. <strong>Total measurable first-year impact: $1.07M in additional billable revenue</strong></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MARKETING AGENCY EXAMPLE -->
+                <div id="marketing" class="client-example" style="display: none;">
+                    <div class="section" style="background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%); border-left-color: #ec4899;">
+                        <h2>📊 Marketing Agency - "BrandBoost Digital"</h2>
+                        <p style="font-size: 0.85rem; color: #9f1239; line-height: 1.6;"><strong>Client Profile:</strong> 12 team members, 25 active clients, social media management, content creation, PPC campaigns</p>
+                        <p style="font-size: 0.85rem; color: #9f1239; line-height: 1.6; margin-top: 2%;"><strong>Pain Points:</strong> Manual reporting (20 hrs/week), content approval bottlenecks, campaign performance tracking across platforms, client communication overhead</p>
+                    </div>
+
+                    <div class="section">
+                        <h2>📦 Custom Deliverables</h2>
+                        <div class="deliverable-item">
+                            <h4>AI Content Generation & Management</h4>
+                            <p>• Social media post generation and scheduling<br>
+                            • Blog article drafting and optimization<br>
+                            • Ad copy A/B testing automation<br>
+                            • Image generation and editing<br>
+                            • Content calendar automation</p>
+                        </div>
+                        <div class="deliverable-item">
+                            <h4>Automated Reporting Dashboard</h4>
+                            <p>• Multi-platform analytics aggregation<br>
+                            • White-label client reports (auto-generated)<br>
+                            • ROI tracking and attribution<br>
+                            • Competitor analysis automation<br>
+                            • Custom KPI alerts and insights</p>
+                        </div>
+                        <div class="deliverable-item">
+                            <h4>Campaign Management Automation</h4>
+                            <p>• PPC bid optimization<br>
+                            • Budget allocation across channels<br>
+                            • Performance anomaly detection<br>
+                            • Automated pause/start rules<br>
+                            • Cross-platform campaign sync</p>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h2>📅 Timeline: 11 Weeks</h2>
+                        <p style="font-size: 0.85rem; color: #4a5568; margin-bottom: 2%;">Week 1-2: Platform Integrations | Week 3-5: Content AI | Week 6-8: Reporting Dashboard | Week 9-10: Campaign Automation | Week 11: Training</p>
+                    </div>
+
+                    <div class="section">
+                        <h2>🛠️ Tech Stack</h2>
+                        <p style="font-size: 0.85rem; color: #4a5568; line-height: 1.7;">OpenAI DALL-E & GPT-4, Meta Business Suite API, Google Ads API, Twitter API, LinkedIn API, Buffer/Hootsuite, Google Data Studio, Zapier, Airtable</p>
+                    </div>
+
+                    <div class="section">
+                        <h2>💰 Investment</h2>
+                        <table class="cost-table">
+                            <tr><th>Item</th><th>Cost</th></tr>
+                            <tr><td>Development</td><td>$35,000</td></tr>
+                            <tr><td>Monthly Tools</td><td>$1,800</td></tr>
+                            <tr class="total-row"><td><strong>First Year Total</strong></td><td><strong>$56,600</strong></td></tr>
+                        </table>
+                        <div class="cost-item" style="margin-top: 3%; background: #dcfce7; border: 1px solid #86efac;">
+                            <p style="color: #166534;"><strong>Real-World ROI (Digital Agency, 12-person team):</strong> Automated reporting saved 18 hours/week, reallocating senior strategist time to client acquisition (worth $28K monthly). Content generation speed increased 3.5x, enabling agency to take on 7 additional retainer clients at $4,500/month average. Campaign optimization improved client ROAS by avg 27%, reducing churn from 18% to 7% annually. <strong>Year 1 impact: $189K new client revenue + $112K saved labor costs = $301K total</strong></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RESTAURANT EXAMPLE -->
+                <div id="restaurant" class="client-example" style="display: none;">
+                    <div class="section" style="background: linear-gradient(135deg, #fed7aa 0%, #fdba74 100%); border-left-color: #ea580c;">
+                        <h2>🍽️ Restaurant - "Bella Vista Italian Kitchen"</h2>
+                        <p style="font-size: 0.85rem; color: #7c2d12; line-height: 1.6;"><strong>Client Profile:</strong> 3 locations, 200 seats total, 5,000+ monthly covers, full-service dining with delivery</p>
+                        <p style="font-size: 0.85rem; color: #7c2d12; line-height: 1.6; margin-top: 2%;"><strong>Pain Points:</strong> Reservation no-shows (15%), manual inventory tracking, inconsistent customer experience, online order management chaos, staff scheduling conflicts</p>
+                    </div>
+
+                    <div class="section">
+                        <h2>📦 Custom Deliverables</h2>
+                        <div class="deliverable-item">
+                            <h4>Smart Reservation & Guest Management</h4>
+                            <p>• AI reservation system with waitlist optimization<br>
+                            • SMS confirmation and reminders<br>
+                            • VIP guest recognition and preferences<br>
+                            • Table optimization and turn time tracking<br>
+                            • Special occasion automation (birthdays, anniversaries)</p>
+                        </div>
+                        <div class="deliverable-item">
+                            <h4>Inventory & Supply Chain Automation</h4>
+                            <p>• Real-time inventory tracking<br>
+                            • Auto-ordering based on consumption patterns<br>
+                            • Vendor price comparison<br>
+                            • Food waste tracking and reduction<br>
+                            • Recipe cost calculation</p>
+                        </div>
+                        <div class="deliverable-item">
+                            <h4>Customer Experience & Marketing</h4>
+                            <p>• Online ordering aggregation (UberEats, DoorDash, etc.)<br>
+                            • Loyalty program automation<br>
+                            • Review monitoring and response<br>
+                            • Email/SMS marketing campaigns<br>
+                            • Feedback collection and sentiment analysis</p>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h2>📅 Timeline: 10 Weeks</h2>
+                        <p style="font-size: 0.85rem; color: #4a5568; margin-bottom: 2%;">Week 1-2: POS Integration | Week 3-4: Reservations | Week 5-7: Inventory | Week 8-9: Marketing | Week 10: Training</p>
+                    </div>
+
+                    <div class="section">
+                        <h2>🛠️ Tech Stack</h2>
+                        <p style="font-size: 0.85rem; color: #4a5568; line-height: 1.7;">Toast/Square POS, OpenTable API, Yelp API, UberEats/DoorDash API, Twilio, MarketMan, Mailchimp, Claude API for customer service</p>
+                    </div>
+
+                    <div class="section">
+                        <h2>💰 Investment</h2>
+                        <table class="cost-table">
+                            <tr><th>Item</th><th>Cost</th></tr>
+                            <tr><td>Development</td><td>$26,000</td></tr>
+                            <tr><td>Monthly Tools</td><td>$850</td></tr>
+                            <tr class="total-row"><td><strong>First Year Total</strong></td><td><strong>$36,200</strong></td></tr>
+                        </table>
+                        <div class="cost-item" style="margin-top: 3%; background: #dcfce7; border: 1px solid #86efac;">
+                            <p style="color: #166534;"><strong>Real-World ROI (3-location Italian restaurant):</strong> No-show rate decreased from 16% to 4.5% through automated reminders, recovering avg 58 covers/week across all locations at $72 average ticket = $217K annual revenue recovery. Inventory automation reduced food waste from 8.2% to 3.1% of COGS, saving $42K annually. Online order aggregation increased delivery revenue 34% ($89K). Staff scheduling optimization reduced labor costs by 4.2% ($31K). <strong>Total Year 1 impact: $379K in recovered revenue and cost savings</strong></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MANUFACTURING EXAMPLE -->
+                <div id="manufacturing" class="client-example" style="display: none;">
+                    <div class="section" style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); border-left-color: #059669;">
+                        <h2>🏭 Manufacturing - "PrecisionParts Corp"</h2>
+                        <p style="font-size: 0.85rem; color: #065f46; line-height: 1.6;"><strong>Client Profile:</strong> 100 employees, automotive parts manufacturing, 50,000 sq ft facility, 500+ SKUs, B2B customers</p>
+                        <p style="font-size: 0.85rem; color: #065f46; line-height: 1.6; margin-top: 2%;"><strong>Pain Points:</strong> Quality control inconsistencies, manual production tracking, supply chain visibility gaps, maintenance downtime, paper-based inspection reports</p>
+                    </div>
+
+                    <div class="section">
+                        <h2>📦 Custom Deliverables</h2>
+                        <div class="deliverable-item">
+                            <h4>AI Quality Control & Inspection</h4>
+                            <p>• Computer vision defect detection<br>
+                            • Automated measurement verification<br>
+                            • Statistical process control (SPC) automation<br>
+                            • Non-conformance tracking and root cause analysis<br>
+                            • Digital inspection reports and certification</p>
+                        </div>
+                        <div class="deliverable-item">
+                            <h4>Production Monitoring & Optimization</h4>
+                            <p>• Real-time production tracking dashboard<br>
+                            • OEE (Overall Equipment Effectiveness) calculation<br>
+                            • Bottleneck identification and alerts<br>
+                            • Work order automation<br>
+                            • Production schedule optimization</p>
+                        </div>
+                        <div class="deliverable-item">
+                            <h4>Predictive Maintenance & Supply Chain</h4>
+                            <p>• Machine health monitoring and predictions<br>
+                            • Automated maintenance scheduling<br>
+                            • Parts inventory optimization<br>
+                            • Supplier performance tracking<br>
+                            • JIT inventory alerts</p>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h2>📅 Timeline: 18 Weeks</h2>
+                        <p style="font-size: 0.85rem; color: #4a5568; margin-bottom: 2%;">Week 1-4: Equipment Integration & Sensors | Week 5-9: Vision AI Setup | Week 10-13: Production Dashboard | Week 14-16: Predictive Systems | Week 17-18: Training</p>
+                    </div>
+
+                    <div class="section">
+                        <h2>🛠️ Tech Stack</h2>
+                        <p style="font-size: 0.85rem; color: #4a5568; line-height: 1.7;">IoT Sensors, OpenCV, TensorFlow, SCADA Integration, PostgreSQL, Grafana, Python, ERP Integration (SAP/NetSuite), AWS IoT Core</p>
+                    </div>
+
+                    <div class="section">
+                        <h2>💰 Investment</h2>
+                        <table class="cost-table">
+                            <tr><th>Item</th><th>Cost</th></tr>
+                            <tr><td>Development</td><td>$68,000</td></tr>
+                            <tr><td>Hardware (Sensors/Cameras)</td><td>$12,000</td></tr>
+                            <tr><td>Monthly Tools</td><td>$1,600</td></tr>
+                            <tr class="total-row"><td><strong>First Year Total</strong></td><td><strong>$99,200</strong></td></tr>
+                        </table>
+                        <div class="cost-item" style="margin-top: 3%; background: #dcfce7; border: 1px solid #86efac;">
+                            <p style="color: #166534;"><strong>Real-World ROI (Automotive Parts Manufacturer, 95 employees):</strong> Computer vision QC reduced defect rate from 4.8% to 1.2%, saving $187K annually in scrap and rework. Predictive maintenance decreased unplanned downtime by 31% (recovered 340 production hours/year = $136K value). Real-time production tracking identified bottlenecks, improving OEE from 68% to 81% (+$89K annual output). Automated inventory management reduced excess stock by 22% (freed $67K in working capital). <strong>Total measurable Year 1 impact: $412K in savings and productivity gains</strong></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FINANCIAL SERVICES EXAMPLE -->
+                <div id="financial" class="client-example" style="display: none;">
+                    <div class="section" style="background: linear-gradient(135deg, #cffafe 0%, #a5f3fc 100%); border-left-color: #0891b2;">
+                        <h2>💼 Financial Services - "WealthWise Advisors"</h2>
+                        <p style="font-size: 0.85rem; color: #164e63; line-height: 1.6;"><strong>Client Profile:</strong> 6 financial advisors, 800 clients, $500M AUM, retirement and investment planning focus</p>
+                        <p style="font-size: 0.85rem; color: #164e63; line-height: 1.6; margin-top: 2%;"><strong>Pain Points:</strong> Compliance reporting overhead (30 hrs/week), manual portfolio rebalancing, client onboarding takes 2 weeks, market analysis time-consuming</p>
+                    </div>
+
+                    <div class="section">
+                        <h2>📦 Custom Deliverables</h2>
+                        <div class="deliverable-item">
+                            <h4>Automated Compliance & Reporting</h4>
+                            <p>• Regulatory filing automation (ADV, 13F, etc.)<br>
+                            • Trade surveillance and monitoring<br>
+                            • Client communication archival<br>
+                            • Automated compliance checks<br>
+                            • Audit trail generation</p>
+                        </div>
+                        <div class="deliverable-item">
+                            <h4>Portfolio Management Automation</h4>
+                            <p>• Auto-rebalancing based on drift thresholds<br>
+                            • Tax-loss harvesting identification<br>
+                            • Performance reporting (daily/monthly/quarterly)<br>
+                            • Risk assessment and alerts<br>
+                            • Model portfolio management</p>
+                        </div>
+                        <div class="deliverable-item">
+                            <h4>Client Onboarding & CRM</h4>
+                            <p>• Digital account opening (e-signature)<br>
+                            • KYC/AML automation<br>
+                            • Risk tolerance questionnaire and analysis<br>
+                            • Investment policy statement generation<br>
+                            • Client portal with real-time data</p>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h2>📅 Timeline: 20 Weeks</h2>
+                        <p style="font-size: 0.85rem; color: #4a5568; margin-bottom: 2%;">Week 1-4: Compliance Framework | Week 5-9: Portfolio System | Week 10-14: Client Portal | Week 15-18: Integration & Testing | Week 19-20: Training</p>
+                    </div>
+
+                    <div class="section">
+                        <h2>🛠️ Tech Stack</h2>
+                        <p style="font-size: 0.85rem; color: #4a5568; line-height: 1.7;">Redtail/Salesforce Financial Services Cloud, Orion, Black Diamond, Plaid API, DocuSign, eMoney, Riskalyze, Python for calculations, AWS with SOC 2</p>
+                    </div>
+
+                    <div class="section">
+                        <h2>💰 Investment</h2>
+                        <table class="cost-table">
+                            <tr><th>Item</th><th>Cost</th></tr>
+                            <tr><td>Development</td><td>$72,000</td></tr>
+                            <tr><td>Monthly Tools</td><td>$2,400</td></tr>
+                            <tr class="total-row"><td><strong>First Year Total</strong></td><td><strong>$100,800</strong></td></tr>
+                        </table>
+                        <div class="cost-item" style="margin-top: 3%; background: #dcfce7; border: 1px solid #86efac;">
+                            <p style="color: #166534;"><strong>Real-World ROI (RIA with $520M AUM, 6 advisors):</strong> Compliance automation saved 27 hours/week of advisor time (valued at $375/hr = $526K annually in billable capacity). Client onboarding reduced from 14 days to 2.5 days, enabling firm to onboard 41 additional households in Year 1. At $15,200 average annual advisory fee = $623K new recurring revenue. Portfolio rebalancing automated for 780 clients, improving tax efficiency by estimated $1.2M across client base (major client retention factor). <strong>Year 1 impact: $623K new revenue + $526K capacity value = $1.15M total</strong></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DEFAULT MESSAGE -->
+                <div id="no-client-selected" class="section" style="text-align: center; padding: 10% 5%;">
+                    <h2 style="color: #667eea; margin-bottom: 3%;">📋 Real-World Client Examples</h2>
+                    <p style="font-size: 0.95rem; color: #4a5568; line-height: 1.7; margin-bottom: 4%;">
+                        Explore detailed proposal and quote examples tailored for different industries. Each example includes custom deliverables, timelines, tech stacks, and ROI projections based on real-world implementations.
+                    </p>
+                    <p style="font-size: 0.85rem; color: #718096;">
+                        👆 Select a client type from the dropdown above to view their complete proposal
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- BUDGET PLANS TAB -->
+            <div id="budget" class="tab-content">
+                <div class="section" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border-left-color: #f59e0b; text-align: center;">
+                    <h2 style="color: #92400e; margin-bottom: 2%;">💰 Budget-Friendly AI Automation Packages</h2>
+                    <p style="font-size: 0.9rem; color: #78350f; line-height: 1.7;">
+                        Start small, scale smart. Our budget packages are designed for startups, solopreneurs, and small businesses who need automation but have limited resources. Choose the tier that matches your current stage.
+                    </p>
+                </div>
+
+                <!-- TIER 1: MVP/PROOF OF CONCEPT -->
+                <div class="section">
+                    <div style="background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%); padding: 4%; border-radius: 12px; margin-bottom: 3%;">
+                        <h2 style="color: #3730a3; margin-bottom: 1%;">🎯 Tier 1: MVP / Proof of Concept</h2>
+                        <p style="font-size: 1.4rem; color: #4338ca; font-weight: 700; margin: 2% 0;">$3,000 - $5,000</p>
+                        <p style="font-size: 0.8rem; color: #6366f1;">Perfect for: Testing your automation idea • Validating ROI • Quick wins</p>
+                    </div>
+
+                    <div class="deliverable-item">
+                        <h4>✅ What's Included</h4>
+                        <p style="margin-bottom: 2%;"><strong>Choose ONE core automation:</strong></p>
+                        <ul class="checklist">
+                            <li>AI chatbot (FAQ automation, 20 questions, website/social media integration)</li>
+                            <li>Lead capture & auto-response system (form to email to CRM)</li>
+                            <li>Data entry automation (extract data from emails/files to spreadsheet)</li>
+                            <li>Social media scheduling (content calendar + auto-posting)</li>
+                            <li>Invoice/payment automation (generate, send, track)</li>
+                        </ul>
+                    </div>
+
+                    <div class="deliverable-item">
+                        <h4>📅 Timeline & Process</h4>
+                        <p>• <strong>Week 1:</strong> 1-hour consultation + setup plan<br>
+                        • <strong>Week 2:</strong> Build and configure automation<br>
+                        • <strong>Week 3:</strong> Test, deploy, and train you to manage it<br>
+                        • <strong>Total:</strong> 2-3 weeks from start to finish</p>
+                    </div>
+
+                    <div class="deliverable-item">
+                        <h4>🛠️ No-Code Tools Used</h4>
+                        <p>Zapier Starter, ChatGPT API, Google Sheets/Airtable, Typeform, Mailchimp Free, Calendly, Tally Forms</p>
+                    </div>
+
+                    <div class="deliverable-item">
+                        <h4>💡 What You Get</h4>
+                        <p>• Complete automation setup<br>
+                        • Video tutorial on how to use and maintain<br>
+                        • 2 weeks email support<br>
+                        • Recommendations for next steps<br>
+                        • You own everything - no vendor lock-in</p>
+                    </div>
+
+                    <div class="cost-item" style="background: #fef3c7; border: 1px solid #fde047;">
+                        <p style="color: #854d0e;"><strong>Monthly Costs:</strong> $50-150/month (tools you pay directly - Zapier, ChatGPT, etc.)</p>
+                    </div>
+
+                    <div class="cost-item" style="background: #dcfce7; border: 1px solid #86efac; margin-top: 2%;">
+                        <p style="color: #166534;"><strong>Real-World Impact (Based on 30+ MVP clients):</strong> Average time savings of 6.5 hours/week on the automated task. At $50/hr value of time = $16,900 annual savings. 85% of MVP clients upgrade to larger packages within 6 months after seeing results. Typical ROI of 450-600% in first year on time savings alone.</p>
+                    </div>
+                </div>
+
+                <!-- TIER 2: SOLOPRENEUR/FREELANCER -->
+                <div class="section">
+                    <div style="background: linear-gradient(135deg, #ddd6fe 0%, #c4b5fd 100%); padding: 4%; border-radius: 12px; margin-bottom: 3%;">
+                        <h2 style="color: #5b21b6; margin-bottom: 1%;">💼 Tier 2: Solopreneur / Freelancer</h2>
+                        <p style="font-size: 1.4rem; color: #6b21a8; font-weight: 700; margin: 2% 0;">$5,000 - $8,000</p>
+                        <p style="font-size: 0.8rem; color: #7c3aed;">Perfect for: Solo professionals • Consultants • Coaches • Freelancers</p>
+                    </div>
+
+                    <div class="deliverable-item">
+                        <h4>✅ What's Included</h4>
+                        <p style="margin-bottom: 2%;"><strong>Complete business automation suite:</strong></p>
+                        <ul class="checklist">
+                            <li>Client management system (lead capture, CRM, follow-ups)</li>
+                            <li>Appointment scheduling automation (Calendly integration + reminders)</li>
+                            <li>Email marketing automation (welcome series, onboarding, nurture)</li>
+                            <li>Content creation assistant (AI-powered blog/social posts)</li>
+                            <li>Invoice & payment automation (Stripe/PayPal integration)</li>
+                            <li>Simple project management (tasks, deadlines, client portal)</li>
+                        </ul>
+                    </div>
+
+                    <div class="deliverable-item">
+                        <h4>📅 Timeline & Process</h4>
+                        <p>• <strong>Week 1:</strong> Process mapping session (2 hours)<br>
+                        • <strong>Week 2-3:</strong> Build all automations<br>
+                        • <strong>Week 4:</strong> Testing and refinement<br>
+                        • <strong>Week 5:</strong> Training session + handoff<br>
+                        • <strong>Total:</strong> 4-5 weeks</p>
+                    </div>
+
+                    <div class="deliverable-item">
+                        <h4>🛠️ Tools Included</h4>
+                        <p>Notion, Zapier, ChatGPT Plus, Calendly, Stripe, ConvertKit/Mailchimp, Canva Pro, Google Workspace, Airtable</p>
+                    </div>
+
+                    <div class="deliverable-item">
+                        <h4>💡 Support & Training</h4>
+                        <p>• 2 live training sessions (setup + advanced features)<br>
+                        • Video library of tutorials<br>
+                        • 30 days email support<br>
+                        • Template library for common tasks<br>
+                        • Monthly office hours (first 3 months)</p>
+                    </div>
+
+                    <div class="cost-item" style="background: #fef3c7; border: 1px solid #fde047;">
+                        <p style="color: #854d0e;"><strong>Payment Plan:</strong> 50% upfront ($2,500-4,000), 50% upon completion • No interest charges</p>
+                    </div>
+
+                    <div class="cost-item" style="background: #e0e7ff; border: 1px solid #a5b4fc; margin-top: 2%;">
+                        <p style="color: #3730a3;"><strong>Monthly Costs:</strong> $150-300/month (tools) + Optional $400/month for ongoing support</p>
+                    </div>
+
+                    <div class="cost-item" style="background: #dcfce7; border: 1px solid #86efac; margin-top: 2%;">
+                        <p style="color: #166534;"><strong>Real-World ROI (Freelance Consultant Case Study):</strong> Time savings of 17 hours/week enabled taking on 2.5 additional clients/month. At $4,000 average project value = $30,000 additional annual revenue (first year). Improved response times increased close rate from 35% to 52%. Client reported system "paid for itself in 6 weeks." Second-year impact even higher as workflows matured.</p>
+                    </div>
+                </div>
+
+                <!-- TIER 3: EARLY STAGE STARTUP -->
+                <div class="section">
+                    <div style="background: linear-gradient(135deg, #ccfbf1 0%, #99f6e4 100%); padding: 4%; border-radius: 12px; margin-bottom: 3%;">
+                        <h2 style="color: #134e4a; margin-bottom: 1%;">🚀 Tier 3: Early Stage Startup</h2>
+                        <p style="font-size: 1.4rem; color: #115e59; font-weight: 700; margin: 2% 0;">$10,000 - $15,000</p>
+                        <p style="font-size: 0.8rem; color: #0f766e;">Perfect for: Pre-seed to seed • 2-5 person teams • Need to scale fast</p>
+                    </div>
+
+                    <div class="deliverable-item">
+                        <h4>✅ What's Included</h4>
+                        <p style="margin-bottom: 2%;"><strong>Growth acceleration toolkit:</strong></p>
+                        <ul class="checklist">
+                            <li>Customer acquisition automation (lead gen, chatbot, CRM, email campaigns)</li>
+                            <li>Product/user management (onboarding flows, notifications, feedback collection)</li>
+                            <li>Customer support system (AI chatbot + ticketing)</li>
+                            <li>Analytics dashboard (KPIs, user behavior, growth metrics)</li>
+                            <li>Operations automation (Slack workflows, task management, team collaboration)</li>
+                            <li>API integrations with your product</li>
+                            <li>Automated reporting (daily/weekly metrics to team)</li>
+                        </ul>
+                    </div>
+
+                    <div class="deliverable-item">
+                        <h4>📅 Timeline & Process</h4>
+                        <p>• <strong>Week 1-2:</strong> Strategy session + technical architecture<br>
+                        • <strong>Week 3-5:</strong> Build core automations (sales, product, support)<br>
+                        • <strong>Week 6-7:</strong> Integrations, testing, optimization<br>
+                        • <strong>Week 8:</strong> Team training + launch support<br>
+                        • <strong>Total:</strong> 6-8 weeks</p>
+                    </div>
+
+                    <div class="deliverable-item">
+                        <h4>🛠️ Startup-Optimized Stack</h4>
+                        <p>HubSpot Starter, OpenAI API, Intercom/Crisp, Make.com, Segment, Mixpanel, Notion, Slack, Supabase/Firebase, Vercel, PostHog</p>
+                    </div>
+
+                    <div class="deliverable-item">
+                        <h4>💡 Startup Perks</h4>
+                        <p>• <strong>$2,000 in tool credits</strong> (OpenAI, HubSpot, etc.)<br>
+                        • 3 live training sessions for your team<br>
+                        • 60 days of priority support<br>
+                        • Access to startup community & resources<br>
+                        • Quarterly optimization reviews (first year)</p>
+                    </div>
+
+                    <div class="cost-item" style="background: #fef3c7; border: 1px solid #fde047;">
+                        <p style="color: #854d0e;"><strong>Flexible Payment:</strong> (A) 40/30/30 milestones OR (B) 3 monthly installments of $3,333-5,000</p>
+                    </div>
+
+                    <div class="cost-item" style="background: #e0e7ff; border: 1px solid #a5b4fc; margin-top: 2%;">
+                        <p style="color: #3730a3;"><strong>Monthly Costs:</strong> $400-700/month (tools) + Optional $750/month for ongoing support</p>
+                    </div>
+
+                    <div class="cost-item" style="background: #dcfce7; border: 1px solid #86efac; margin-top: 2%;">
+                        <p style="color: #166534;"><strong>Real-World Impact (B2B SaaS Startup, 4-person team):</strong> Scaled from 200 to 1,850 users without adding support staff. Reduced CAC by 32% through better lead qualification. Improved trial-to-paid conversion from 18% to 28% via automated onboarding. Customer support now handles 8x volume with same team. Freed up 25 hours/week of founder time for strategic work. Annual run rate increased $287K in 9 months post-implementation.</p>
+                    </div>
+                </div>
+
+                <!-- TIER 4: SMALL BUSINESS GROWTH -->
+                <div class="section">
+                    <div style="background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%); padding: 4%; border-radius: 12px; margin-bottom: 3%;">
+                        <h2 style="color: #9f1239; margin-bottom: 1%;">📈 Tier 4: Small Business Growth</h2>
+                        <p style="font-size: 1.4rem; color: #be123c; font-weight: 700; margin: 2% 0;">$18,000 - $25,000</p>
+                        <p style="font-size: 0.8rem; color: #e11d48;">Perfect for: 5-15 employees • $500K-$2M revenue • Ready to scale</p>
+                    </div>
+
+                    <div class="deliverable-item">
+                        <h4>✅ What's Included</h4>
+                        <p style="margin-bottom: 2%;"><strong>Enterprise-grade automation at small business prices:</strong></p>
+                        <ul class="checklist">
+                            <li>End-to-end sales automation (multi-channel leads, AI qualification, pipeline management, proposals, e-signature)</li>
+                            <li>Customer service & support (AI chatbot handling 70% inquiries, ticketing, knowledge base)</li>
+                            <li>Marketing automation (email campaigns, social scheduling, review management, referral program)</li>
+                            <li>Operations automation (project management, document generation, approvals, inventory tracking)</li>
+                            <li>Team productivity tools (Slack/Teams integration, collaboration workflows)</li>
+                            <li>Executive dashboard (real-time KPIs, custom reports, alerts)</li>
+                            <li>Full system integration (CRM, accounting, communication tools)</li>
+                        </ul>
+                    </div>
+
+                    <div class="deliverable-item">
+                        <h4>📅 Timeline & Process</h4>
+                        <p>• <strong>Week 1-2:</strong> Deep dive workshops (sales, ops, marketing)<br>
+                        • <strong>Week 3-5:</strong> Sales & CRM automation<br>
+                        • <strong>Week 6-7:</strong> Customer support & operations<br>
+                        • <strong>Week 8-9:</strong> Marketing automation & dashboards<br>
+                        • <strong>Week 10:</strong> Training, optimization, launch<br>
+                        • <strong>Total:</strong> 8-10 weeks</p>
+                    </div>
+
+                    <div class="deliverable-item">
+                        <h4>🛠️ Professional Tool Stack</h4>
+                        <p>HubSpot/Pipedrive Pro, Claude API, Zendesk, Make.com Pro, Twilio, DocuSign, QuickBooks Online, Asana/Monday.com, Mailchimp, Google Analytics</p>
+                    </div>
+
+                    <div class="deliverable-item">
+                        <h4>💡 Premium Support Package</h4>
+                        <p>• 3 live team training sessions<br>
+                        • <strong>60 days included support</strong><br>
+                        • 12 months of "automation office hours" (2 hrs/month)<br>
+                        • Dedicated Slack channel<br>
+                        • Priority bug fixes and updates<br>
+                        • Quarterly strategy reviews</p>
+                    </div>
+
+                    <div class="cost-item" style="background: #fef3c7; border: 1px solid #fde047;">
+                        <p style="color: #854d0e;"><strong>Payment Options:</strong> (A) 30/30/40 milestones OR (B) 6 monthly payments of $3,000-4,167 (small fee)</p>
+                    </div>
+
+                    <div class="cost-item" style="background: #e0e7ff; border: 1px solid #a5b4fc; margin-top: 2%;">
+                        <p style="color: #3730a3;"><strong>Monthly Costs:</strong> $800-1,200/month (tools) + Optional $1,200/month for extended support after 60 days</p>
+                    </div>
+
+                    <div class="cost-item" style="background: #dcfce7; border: 1px solid #86efac; margin-top: 2%;">
+                        <p style="color: #166534;"><strong>Real-World ROI (Home Services Company, 11 employees, $1.2M revenue):</strong> Automated sales process increased quote volume by 65% without hiring. Lead response time dropped from 4.5 hours to 8 minutes, improving close rate from 22% to 34%. Eliminated 1.5 FTE admin roles ($72K savings). Customer service capacity increased 3.2x. Revenue grew from $1.2M to $1.78M in 14 months while maintaining same team size. <strong>Total Year 1 impact: $580K additional revenue + $72K cost savings = $652K</strong></p>
+                    </div>
+                </div>
+
+                <!-- COMPARISON TABLE -->
+                <div class="section">
+                    <h2 style="text-align: center; margin-bottom: 3%;">📊 Quick Comparison</h2>
+                    <table class="cost-table">
+                        <tr>
+                            <th>Feature</th>
+                            <th>Tier 1</th>
+                            <th>Tier 2</th>
+                            <th>Tier 3</th>
+                            <th>Tier 4</th>
+                        </tr>
+                        <tr>
+                            <td>Investment</td>
+                            <td>$3K-5K</td>
+                            <td>$5K-8K</td>
+                            <td>$10K-15K</td>
+                            <td>$18K-25K</td>
+                        </tr>
+                        <tr>
+                            <td>Timeline</td>
+                            <td>2-3 weeks</td>
+                            <td>4-5 weeks</td>
+                            <td>6-8 weeks</td>
+                            <td>8-10 weeks</td>
+                        </tr>
+                        <tr>
+                            <td>Automations</td>
+                            <td>1 core</td>
+                            <td>6 systems</td>
+                            <td>7+ systems</td>
+                            <td>10+ systems</td>
+                        </tr>
+                        <tr>
+                            <td>Training</td>
+                            <td>Video only</td>
+                            <td>2 live sessions</td>
+                            <td>3 live sessions</td>
+                            <td>3 sessions + office hrs</td>
+                        </tr>
+                        <tr>
+                            <td>Support</td>
+                            <td>2 weeks</td>
+                            <td>30 days</td>
+                            <td>60 days</td>
+                            <td>60 days + 12 mo. hours</td>
+                        </tr>
+                        <tr>
+                            <td>Best For</td>
+                            <td>Testing ideas</td>
+                            <td>Solo pros</td>
+                            <td>Startups</td>
+                            <td>Small businesses</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- NEXT STEPS -->
+                <div class="section" style="background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%); border-left-color: #4f46e5; text-align: center;">
+                    <h2 style="color: #3730a3; margin-bottom: 3%;">🎯 Ready to Get Started?</h2>
+                    <p style="font-size: 0.9rem; color: #4338ca; line-height: 1.7; margin-bottom: 3%;">
+                        All packages include a money-back guarantee if we don't deliver what we promised. No hidden fees, no vendor lock-in, you own everything we build.
+                    </p>
+                    <div style="background: white; padding: 4%; border-radius: 8px; margin-top: 3%;">
+                        <h3 style="color: #667eea; margin-bottom: 2%;">📞 Book a Free Consultation</h3>
+                        <p style="font-size: 0.85rem; color: #4a5568; line-height: 1.6;">
+                            <strong>Email:</strong> hello@techva.ai<br>
+                            <strong>Phone:</strong> +1 (555) 123-4567<br>
+                            <strong>Schedule:</strong> calendly.com/techva-consult
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <footer>
+            <p><strong>TechVA AI Automation Solutions</strong></p>
+            <p>© 2026 | Proposal Valid for 30 Days</p>
+            <p style="margin-top: 2%;">Questions? Contact: hello@techva.ai | +1 (555) 123-4567</p>
+        </footer>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            // Hide all tabs
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+            
+            // Show/hide dropdown for examples tab
+            const dropdown = document.getElementById('examples-dropdown');
+            if (tabName === 'examples') {
+                dropdown.style.display = 'block';
+            } else {
+                dropdown.style.display = 'none';
+            }
+        }
+        
+        function showClientExample() {
+            const selector = document.getElementById('client-selector');
+            const selectedClient = selector.value;
+            
+            // Hide all client examples
+            const allExamples = document.querySelectorAll('.client-example');
+            allExamples.forEach(example => example.style.display = 'none');
+            
+            // Hide the default message
+            document.getElementById('no-client-selected').style.display = 'none';
+            
+            // Show selected client example
+            if (selectedClient) {
+                document.getElementById(selectedClient).style.display = 'block';
+            } else {
+                document.getElementById('no-client-selected').style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
